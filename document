@@ -12,8 +12,15 @@ Step 1: Install nginx
       Step 3: Add the trigger
         Under Triggers, tick Poll SCM and enter this in the Schedule box:
           H/5 * * * *
+Step-4
+Give Jenkins sudo access for this (quickest)
+On the EC2 server:
+bash
+sudo visudo -f /etc/sudoers.d/jenkins
+Add this line:
+jenkins ALL=(ALL) NOPASSWD: /bin/cp, /bin/mkdir
 
-          Step 4: Add the pipeline
+          Step 5: Add the pipeline
             Ex:- 
  pipeline {
     agent any
